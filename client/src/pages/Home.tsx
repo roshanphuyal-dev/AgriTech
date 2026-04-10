@@ -2,6 +2,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { motion } from "framer-motion";
+import { Link } from "wouter";
 import {
   AlertCircle,
   ArrowRight,
@@ -1047,13 +1049,30 @@ export default function Home() {
               <p className="text-lg leading-8 text-slate-600">
                 All of the current project information is grouped under Manus Research. The other pages are ready for the material you plan to add next.
               </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  asChild
+                  className="h-10 rounded-full bg-emerald-500 px-4 py-1 text-sm font-semibold text-white shadow-lg shadow-emerald-200/60 hover:bg-emerald-400"
+                >
+                  <Link href="/survey">Launch survey</Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="h-10 rounded-full border-slate-300 bg-white/80 px-4 py-1 text-sm font-semibold text-slate-700 hover:border-emerald-300"
+                >
+                  <Link href="/responses">View responses</Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="h-10 rounded-full border-slate-300 bg-white/80 px-4 py-1 text-sm font-semibold text-slate-700 hover:border-slate-800"
+                >
+                  <Link href="/analytics">View analytics</Link>
+                </Button>
+              </div>
             </div>
-            <div className="flex gap-3">
-              <Button className="bg-emerald-600 text-white hover:bg-emerald-700">
-                Explore Manus Research
-                <ArrowRight className="size-4" />
-              </Button>
-            </div>
+
           </div>
         </div>
 
@@ -1061,6 +1080,7 @@ export default function Home() {
           <TabsList className="h-auto w-full flex-wrap justify-start gap-2 rounded-2xl bg-white/80 p-2 shadow-sm">
             <TabsTrigger value="manus" className="min-w-[150px] rounded-xl px-4 py-2">
               Manus Research
+
             </TabsTrigger>
             <TabsTrigger value="gemini" className="min-w-[150px] rounded-xl px-4 py-2">
               Gemini Research
@@ -1074,7 +1094,7 @@ export default function Home() {
           </TabsList>
 
           <TabsContent value="manus" className="space-y-6">
-            <Card className="overflow-hidden border-0 bg-slate-950 text-white shadow-2xl">
+            <Card className="overflow-hidden border-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white shadow-2xl">
               <CardContent className="grid gap-8 p-8 md:grid-cols-[1.2fr_0.8fr] md:p-10">
                 <div className="space-y-6">
                   <Badge variant="outline" className="border-emerald-400/40 bg-emerald-400/10 text-emerald-100">
@@ -1284,7 +1304,7 @@ export default function Home() {
 
           <TabsContent value="gemini">
             <div className="space-y-6">
-              <Card className="overflow-hidden border-0 bg-sky-600 text-white shadow-2xl">
+              <Card className="overflow-hidden border-0 bg-gradient-to-br from-slate-950 via-slate-900 to-black text-white shadow-2xl">
                 <CardContent className="grid gap-8 p-8 md:grid-cols-[1.15fr_0.85fr] md:p-10">
                   <div className="space-y-5">
                     <Badge variant="outline" className="border-white/30 bg-white/10 text-white">
@@ -1440,15 +1460,14 @@ export default function Home() {
                         </div>
                         <div className="h-3 rounded-full bg-slate-200">
                           <div
-                            className={`h-3 rounded-full ${
-                              item.label === "Farmer Revenue"
-                                ? "w-[30%] bg-emerald-500"
-                                : item.label === "Local Collector Markup"
-                                  ? "w-[15%] bg-amber-400"
-                                  : item.label === "Kalimati Syndicate Markup"
-                                    ? "w-[35%] bg-rose-500"
-                                    : "w-[20%] bg-sky-500"
-                            }`}
+                            className={`h-3 rounded-full ${item.label === "Farmer Revenue"
+                              ? "w-[30%] bg-emerald-500"
+                              : item.label === "Local Collector Markup"
+                                ? "w-[15%] bg-amber-400"
+                                : item.label === "Kalimati Syndicate Markup"
+                                  ? "w-[35%] bg-rose-500"
+                                  : "w-[20%] bg-sky-500"
+                              }`}
                           />
                         </div>
                       </div>
@@ -1584,7 +1603,7 @@ export default function Home() {
 
           <TabsContent value="chatgpt">
             <div className="space-y-6">
-              <Card className="overflow-hidden border-0 bg-slate-950 text-white shadow-2xl">
+              <Card className="overflow-hidden border-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white shadow-2xl">
                 <CardContent className="grid gap-8 p-8 md:grid-cols-[1.15fr_0.85fr] md:p-10">
                   <div className="space-y-6">
                     <Badge variant="outline" className="border-slate-400/40 bg-slate-400/10 text-slate-100">
@@ -1880,7 +1899,7 @@ export default function Home() {
 
           <TabsContent value="claude">
             <div className="space-y-6">
-              <Card className="overflow-hidden border-0 bg-slate-950 text-white shadow-2xl">
+              <Card className="overflow-hidden border-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white shadow-2xl">
                 <CardContent className="grid gap-8 p-8 md:grid-cols-[1.05fr_0.95fr] md:p-10">
                   <div className="space-y-5">
                     <Badge variant="outline" className="border-white/20 bg-white/5 text-white">
@@ -2387,6 +2406,36 @@ export default function Home() {
             </div>
           </TabsContent>
         </Tabs>
+
+        <motion.section
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15, duration: 0.6 }}
+        >
+          <Card className="mt-6 rounded-[32px] border border-slate-800 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-900/80 px-6 py-8 shadow-2xl">
+            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <div className="space-y-3 text-slate-100">
+                <p className="text-xs uppercase tracking-[0.4em] text-emerald-300">Survey pulse</p>
+                <h3 className="text-2xl font-semibold text-white">Wholesaler Market Research Survey</h3>
+                <p className="max-w-2xl text-sm text-slate-200">
+                  Capture wholesaler perspectives to validate the Gemini positioning. The form has 41 guided prompts, selects where answers are expected, and stores submissions locally.
+                </p>
+                <div className="flex flex-wrap gap-2 text-[11px] uppercase tracking-[0.2em]">
+                  <span className="rounded-full bg-white/10 px-3 py-1 text-slate-200">41 prompts</span>
+                  <span className="rounded-full bg-white/10 px-3 py-1 text-slate-200">Animated interactions</span>
+                  <span className="rounded-full bg-white/10 px-3 py-1 text-slate-200">Device CSV storage</span>
+                </div>
+              </div>
+              <Button
+                asChild
+                size="lg"
+                className="w-full rounded-2xl bg-emerald-400 text-slate-950 transition hover:bg-emerald-300 md:w-auto"
+              >
+                <Link href="/survey">Open the survey</Link>
+              </Button>
+            </div>
+          </Card>
+        </motion.section>
       </main>
     </div>
   );

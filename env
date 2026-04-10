@@ -1,0 +1,5 @@
+POSTGRES_URI: mainline.proxy.rlwy.net
+DATABASE_PUBLIC_URL: postgresql://postgres:FXhPtkCODIqVGhJIowcBswqnXGhJBdnE@mainline.proxy.rlwy.net:20509/railway
+PORT: 20509
+PGDATABASE: railway
+PASSWORD: FXhPtkCODIqVGhJIowcBswqnXGhJBdnE

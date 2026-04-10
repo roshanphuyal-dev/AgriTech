@@ -8,15 +8,21 @@ import Home from "./pages/Home";
 import Initiatives from "./pages/Initiatives";
 import Funding from "./pages/Funding";
 import Roadmap from "./pages/Roadmap";
+import Survey from "./pages/Survey";
+import Responses from "./pages/Responses";
+import Analytics from "./pages/Analytics";
 
 
 function Router() {
   return (
-    <Switch>
-      <Route path={"\\"} component={Home} />
-      <Route path={"/initiatives"} component={Initiatives} />
-      <Route path={"/funding"} component={Funding} />
-      <Route path={"/roadmap"} component={Roadmap} />
+      <Switch>
+        <Route path={"\\"} component={Home} />
+        <Route path={"/initiatives"} component={Initiatives} />
+        <Route path={"/survey"} component={Survey} />
+        <Route path={"/responses"} component={Responses} />
+        <Route path={"/analytics"} component={Analytics} />
+        <Route path={"/funding"} component={Funding} />
+        <Route path={"/roadmap"} component={Roadmap} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
